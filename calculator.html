@@ -374,6 +374,59 @@ body {
   text-align: center;
 }
 
+/* EMPTY STATE */
+.empty-state {
+  max-width: 520px;
+  margin: 28px auto 60px auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.empty-icon-circle {
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  background: var(--empty-circle, #21252b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.empty-shield-svg {
+  width: 82px;
+  height: 94px;
+}
+
+.empty-title {
+  margin: 0 0 22px 0;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--empty-title, #b0b4ba);
+}
+
+.empty-list {
+  list-style: disc;
+  text-align: left;
+  margin: 0;
+  padding-left: 22px;
+  max-width: 430px;
+  color: var(--empty-text, #8b8f96);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.empty-list li {
+  margin-bottom: 12px;
+}
+
+.empty-list li:last-child {
+  margin-bottom: 0;
+}
+
 /* GRID */
 .badges {
   display: grid;
@@ -439,6 +492,9 @@ body {
   --border: #ccc;
   --hover: #f1f1f1;
   --text-muted: #666666;
+  --empty-circle: #e2e6ec;
+  --empty-title: #2c313a;
+  --empty-text: #555b64;
 
   --lang-btn: #ffffff;
   --lang-btn-bg: #444;
@@ -452,6 +508,9 @@ body {
     --border: #2a2f3a;
     --hover: #232836;
     --text-muted: #8a8d93;
+    --empty-circle: #21252b;
+    --empty-title: #b0b4ba;
+    --empty-text: #8b8f96;
 
     --lang-btn: #111;
     --lang-btn-bg: #ffffff;
@@ -516,6 +575,16 @@ const texts = {
     btn:'🇧🇷 PT', def:'Defesa', off:'Ofensiva',
     actionDef: 'Recebe',
     actionOff: 'Causa',
+    emptyTitle: 'Opa! Nenhum tipo selecionado.',
+    emptyBulletsDef: [
+      'Selecione um tipo acima para ver suas relações de tipo.',
+      'Selecione um tipo primário e um secundário para ver suas relações de tipo combinadas.',
+      'Selecione um tipo na aba "Ofensiva" para ver as informações de confronto de todos os tipos selecionados.'
+    ],
+    emptyBulletsOff: [
+      'Selecione um tipo acima para ver suas relações de tipo.',
+      'Selecione um tipo na aba "Defesa" para ver as informações de confronto de todos os tipos selecionados.'
+    ],
     groups:{x4:'Super Efetivo (x4)',x2:'Super Efetivo (x2)',x1:'Dano Normal (x1)',x05:'Pouco Efetivo (x0.5)',x025:'Muito Pouco Efetivo (x0.25)',x0:'Sem Efeito (x0)'}
   },
   en:{
@@ -523,6 +592,16 @@ const texts = {
     btn:'🇺🇸 EN', def:'Defense', off:'Offense',
     actionDef: 'Receives',
     actionOff: 'Deals',
+    emptyTitle: 'Oops! No type selected.',
+    emptyBulletsDef: [
+      'Select a type above to see its type matchups.',
+      'Select a primary and a secondary type to see their combined type matchups.',
+      'Select a type in the "Offense" tab to see matchup information for all selected types.'
+    ],
+    emptyBulletsOff: [
+      'Select a type above to see its type matchups.',
+      'Select a type in the "Defense" tab to see matchup information for all selected types.'
+    ],
     groups:{x4:'Super Effective (x4)',x2:'Super Effective (x2)',x1:'Normal Damage (x1)',x05:'Not Very Effective (x0.5)',x025:'Very Ineffective (x0.25)',x0:'No Effect (x0)'}
   }
 };
@@ -613,7 +692,39 @@ function renderSelectors() {
   }
 }
 
+function renderEmptyState() {
+  results.innerHTML = '';
+  const bullets = currentMode === 'def' ? texts[lang].emptyBulletsDef : texts[lang].emptyBulletsOff;
+
+  const emptyDiv = document.createElement('div');
+  emptyDiv.className = 'empty-state';
+  emptyDiv.innerHTML = `
+    <div class="empty-icon-circle">
+      <svg class="empty-shield-svg" viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M50 4 L92 20 V54 C92 83 73 102 50 112 C27 102 8 83 8 54 V20 Z" fill="#9fb0bd"/>
+        <path d="M50 14 L82 26 V54 C82 77 67 92 50 101 C33 92 18 77 18 54 V26 Z" fill="#e53935"/>
+        <path d="M50 14 L82 26 V54 C82 77 67 92 50 101 Z" fill="#c62828"/>
+        <path d="M53 33 C51 42 42 46 39 56 C36 66 43 74 52 74 C61 74 67 67 66 57 C65 50 60 46 58 41 C55 44 55 48 56 51 C52 47 51 40 53 33 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+    <p class="empty-title">${texts[lang].emptyTitle}</p>
+    <ul class="empty-list">
+      ${bullets.map(item => `<li>${item}</li>`).join('')}
+    </ul>
+  `;
+  results.appendChild(emptyDiv);
+}
+
 function calculate(){
+  if (currentMode === 'def' && !primaryValue && !secondaryValue) {
+    renderEmptyState();
+    return;
+  }
+  if (currentMode === 'off' && !offensiveValue) {
+    renderEmptyState();
+    return;
+  }
+
   const damage={};
   if (currentMode === 'def') {
     elements.forEach(atk=>{
