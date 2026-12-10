@@ -207,7 +207,7 @@ body {
   border-radius: 10px;      
 }      
 
-.animon-btn {      
+.eleon-btn {      
   margin-top: 0;      
   padding: 8px;      
   border-radius: 10px;      
@@ -315,17 +315,17 @@ body {
   margin-bottom: 4px;
 }
 
-.animon-item{
+.eleon-item{
   padding: 6px 0;
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
 
-.animon-item:last-child{
+.eleon-item:last-child{
   border-bottom: none;
 }
 
-.animon-item{
+.eleon-item{
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -334,7 +334,7 @@ body {
   text-align: left;
 }
 
-.animon-elements {
+.eleon-elements {
   display: flex;
   gap: 6px;
   position: relative;
@@ -349,7 +349,7 @@ body {
     font-size: 18px;
   }
 
-  .animon-item {
+  .eleon-item {
     padding: 14px 0;
     font-size: 18px;
   }
@@ -568,10 +568,10 @@ body {
   <button id="langBtn"></button>      
 </div>      
 
-<div class="modal" id="animonModal">      
+<div class="modal" id="eleonModal">      
   <div class="modal-content">      
     <h3 id="modalTitle" class="modal-title-with-icon"></h3>      
-    <p id="modalAnimons"></p>      
+    <p id="modalEleons"></p>      
   </div>      
 </div>      
 
@@ -633,8 +633,8 @@ function render(filter=""){
             <img src="${t.photo}">
             <div class="button-row">
               <button class="mode-btn">${t.mode}</button>
-              <button class="animon-btn">
-                Animons
+              <button class="eleon-btn">
+                Eleons
               </button>
             </div>
           </div>
@@ -663,19 +663,19 @@ function render(filter=""){
       if (!isActive) item.classList.add("active");
     };
 
-    item.querySelector(".animon-btn").onclick = (e) => {
+    item.querySelector(".eleon-btn").onclick = (e) => {
       e.stopPropagation();
-      document.getElementById("animonModal").classList.add("active");
+      document.getElementById("eleonModal").classList.add("active");
       document.getElementById("modalTitle").innerHTML =
-        `<img src="assets/icons/trainer_icon.png" class="title-icon"> ${lang === "pt" ? "Animons do Treinador" : "Trainer Animons"}`;
+        `<img src="assets/icons/trainer_icon.png" class="title-icon"> ${lang === "pt" ? "Eleons do Treinador" : "Trainer Eleons"}`;
 
-      const sortedAnimons = t.animons;
+      const sortedEleons = t.animons;
 
-document.getElementById("modalAnimons").innerHTML =
-  sortedAnimons
-    .map((animon, index) => {
+document.getElementById("modalEleons").innerHTML =
+  sortedEleons
+    .map((eleon, index) => {
 
-      const elements = animonElements[animon] || [];
+      const elements = animonElements[eleon] || [];
 
       const elementIcons = elements.map(el => `
        <div class="element-wrapper element-${el}">
@@ -687,9 +687,9 @@ document.getElementById("modalAnimons").innerHTML =
       `).join("");
 
       return `
-        <div class="animon-item">
-          <span>${index + 1}. ${animon}</span>
-          <div class="animon-elements">
+        <div class="eleon-item">
+          <span>${index + 1}. ${eleon}</span>
+          <div class="eleon-elements">
             ${elementIcons}
           </div>
         </div>
@@ -804,7 +804,7 @@ langBtn.onclick = () => {
   if(typeof updateMenuLang==="function"){ updateMenuLang(); }
 };
 
-  const modal = document.getElementById("animonModal");
+  const modal = document.getElementById("eleonModal");
 const modalContent = document.querySelector(".modal-content");
 
 modal.addEventListener("click", (e) => {
