@@ -118,8 +118,10 @@ body {
 }
 
 .search-container {
-  width: 100%;
-  max-width: 500px;
+  width: calc(100% - 3px);
+  max-width: 497px;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .search-container input {
@@ -130,6 +132,7 @@ body {
   font-size: 14px;
   background: var(--card);
   color: var(--text);
+  box-sizing: border-box;
 }
 
 .map-list {
@@ -252,13 +255,13 @@ body {
   .map-title::after {
     left: calc(100% + 6px);
   }
-  .search-container { max-width: 320px; }
+  .search-container { max-width: 317px; }
   .map-list { max-width: 420px; }
   .map-content img { max-width: 100%; }
 }
 
 @media (max-width: 600px) {
-  .search-container { max-width: 240px; }
+  .search-container { max-width: 237px; }
 }
 </style>
 </head>
@@ -284,8 +287,8 @@ body {
 
 <script>
 const maps = [
-  { name: "Test1", file: "castle_maze_map.png" },
-  { name: "Test2", file: "highstar_base_map.png" }
+  { name: "Castle Maze", file: "castle_maze_map.png" },
+  { name: "Highstar Base", file: "highstar_base_map.png" }
 ];
 
 const MAP_PATH = "assets/maps/";
