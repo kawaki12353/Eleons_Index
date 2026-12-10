@@ -669,13 +669,13 @@ function render(filter=""){
       document.getElementById("modalTitle").innerHTML =
         `<img src="assets/icons/trainer_icon.png" class="title-icon"> ${lang === "pt" ? "Eleons do Treinador" : "Trainer Eleons"}`;
 
-      const sortedEleons = t.animons;
+      const sortedEleons = t.eleons;
 
 document.getElementById("modalEleons").innerHTML =
   sortedEleons
     .map((eleon, index) => {
 
-      const elements = animonElements[eleon] || [];
+      const elements = eleonElements[eleon] || [];
 
       const elementIcons = elements.map(el => `
        <div class="element-wrapper element-${el}">
