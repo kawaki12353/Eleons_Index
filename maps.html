@@ -1,3 +1,394 @@
-Logo logo algo
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-Something will happen soon. 
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png">
+
+<!-- Importação da Fonte Isometra via Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Isometra&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="menu.css">
+<script src="menu.js" defer></script>
+
+<title>Eleons - Maps</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px;
+  margin: 0;
+}
+
+/* COLORS */
+:root{
+  --bg: #f2f4f7;
+  --card: #ffffff;
+  --text: #111;
+  --border: #ccc;
+  --hover: #f1f1f1;
+
+  --lang-btn: #ffffff;
+  --lang-btn-bg: #444;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #0f1217;
+    --card: #181c24;
+    --text: #ffffff;
+    --border: #2a2f3a;
+    --hover: #232836;
+
+    --lang-btn: #111;
+    --lang-btn-bg: #ffffff;
+  }
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  gap: 12px;
+}
+
+.header-top {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  width: 260px;
+}
+
+.map-title {
+    font-family: 'Isometra', sans-serif;
+    position: relative;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    background: var(--card);
+    color: var(--text);
+    text-align: center;
+    margin: 0 auto 12px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    padding: 10px 28px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1px solid rgba(100, 181, 246, 0.55);
+    box-shadow: 0 0 14px rgba(100, 181, 246, 0.22), inset 0 0 10px rgba(27, 42, 68, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+}
+
+.map-title::before,
+.map-title::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 110px;
+  max-width: 18vw;
+  height: 2px;
+  pointer-events: none;
+}
+
+.map-title::before {
+  right: calc(100% + 14px);
+  background: linear-gradient(to left, #64b5f6 0%, rgba(100, 181, 246, 0.35) 55%, transparent 100%);
+}
+
+.map-title::after {
+  left: calc(100% + 14px);
+  background: linear-gradient(to right, #64b5f6 0%, rgba(100, 181, 246, 0.35) 55%, transparent 100%);
+}
+
+.search-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.map-list {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.map-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.map-header {
+  padding: 14px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.map-header:hover {
+  background: var(--hover);
+}
+
+/* MAP IMAGE */
+.map-content {
+  max-height: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.map-content > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.map-content img {
+  max-width: 900px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+/* ACTIVE */
+.map-item.active .map-content {
+  max-height: 1000px;
+}
+
+/* LANG BUTTON */
+.lang-toggle {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.lang-toggle button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  background: var(--lang-btn-bg);
+  color: var(--lang-btn);
+}
+
+/* MAP LEGEND */
+.map-legend {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.legend-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid #191919;
+}
+
+.legend-battle .legend-color { background: #ff0000; }
+.legend-chest .legend-color { background: #38c3ff; }
+.legend-interactive .legend-color { background: #a77a24; }
+
+@media (max-width: 768px) {
+  .header { flex-direction: column; align-items: center; }
+  .header-top { display: flex; justify-content: flex-end; width: 100%; }
+  .logo { width: 150px; }
+  .map-title {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    padding: 5px 14px;
+    min-height: 28px;
+  }
+  .map-title::before,
+  .map-title::after {
+    width: 36px;
+    max-width: 10vw;
+  }
+  .map-title::before {
+    right: calc(100% + 6px);
+  }
+  .map-title::after {
+    left: calc(100% + 6px);
+  }
+  .search-container { max-width: 320px; }
+  .map-list { max-width: 420px; }
+  .map-content img { max-width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .search-container { max-width: 240px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="header-top">
+  <img src="assets/Eleons-logo.png" class="logo">
+</div>
+
+<h2 class="map-title" id="mapTitle"></h2>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Pesquisar mapa...">
+</div>
+
+<div class="map-list" id="mapList"></div>
+
+<div class="lang-toggle">
+  <button id="langBtn"></button>
+</div>
+
+<script>
+const maps = [
+  { name: "Castle Maze", file: "castle_maze_map.png" },
+  { name: "Highstar Base", file: "highstar_base_map.png" }
+];
+
+const MAP_PATH = "assets/maps/";
+
+const mapList = document.getElementById("mapList");
+const searchInput = document.getElementById("searchInput");
+const langBtn = document.getElementById("langBtn");
+
+const texts = {
+  pt: { btn: "🇧🇷 PT", search: "Pesquisar mapa...", title:'Mapas de "Dungeons"', battle: "Batalhas", chest: "Baús", interactive: "Interagíveis" },
+  en: { btn: "🇺🇸 EN", search: "Search map...", title:'"Dungeons" Maps', battle: "Battles", chest: "Chests", interactive: "Interactives" }
+};
+
+let lang = localStorage.getItem("siteLang") || "pt";
+
+function renderMaps(filter = "") {
+  mapList.innerHTML = "";
+
+  maps
+    .filter(m => m.name.toLowerCase().includes(filter))
+    .forEach(map => {
+      const item = document.createElement("div");
+      item.className = "map-item";
+
+      item.innerHTML = `
+       <div class="map-header">${map.name}</div>
+       <div class="map-content">
+        <div>
+         <img src="${MAP_PATH}${map.file}" alt="${map.name}">
+      
+         <div class="map-legend">
+          <div class="legend-box legend-battle">
+           <div class="legend-color"></div>
+           <span>${texts[lang].battle}</span>
+          </div>
+
+          <div class="legend-box legend-chest">
+           <div class="legend-color"></div>
+           <span>${texts[lang].chest}</span>
+          </div>
+
+          <div class="legend-box legend-interactive">
+           <div class="legend-color"></div>
+           <span>${texts[lang].interactive}</span>
+          </div>
+         </div>
+
+        </div>
+       </div>
+      `;
+
+      item.querySelector(".map-header").onclick = () => {
+        const isActive = item.classList.contains("active");
+
+        document.querySelectorAll(".map-item")
+          .forEach(i => i.classList.remove("active"));
+
+        if (!isActive) {
+          item.classList.add("active");
+        }
+      };
+
+      mapList.appendChild(item);
+    });
+}
+
+searchInput.addEventListener("input", () => {
+  renderMaps(searchInput.value.toLowerCase());
+});
+
+function updateLang() {
+  langBtn.textContent = texts[lang].btn;
+  searchInput.placeholder = texts[lang].search;
+  document.getElementById("mapTitle").textContent = texts[lang].title;
+}
+
+/* 🔥 NOVA FUNÇÃO (sem resetar mapas) */
+function updateLegends() {
+  document.querySelectorAll(".legend-battle span")
+    .forEach(el => el.textContent = texts[lang].battle);
+
+  document.querySelectorAll(".legend-chest span")
+    .forEach(el => el.textContent = texts[lang].chest);
+
+  document.querySelectorAll(".legend-interactive span")
+    .forEach(el => el.textContent = texts[lang].interactive);
+}
+
+langBtn.onclick = () => {
+  lang = lang === "pt" ? "en" : "pt";
+  localStorage.setItem("siteLang", lang);
+
+  updateLang();
+  updateLegends();
+
+  if (typeof updateMenuLang === "function") {
+    updateMenuLang();
+  }
+};
+
+updateLang();
+renderMaps();
+</script>
+
+</body>
+</html>
