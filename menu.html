@@ -1,0 +1,38 @@
+<button class="menu-btn" id="openMenu" aria-label="Abrir Menu">☰</button>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="side-menu" id="sideMenu">
+
+  <div class="menu-fixed-section">
+    <button class="close-menu" id="closeMenu" aria-label="Fechar Menu">✕</button>
+
+    <div class="menu-logo-container">
+      <img src="assets/Eleons-logo.png" class="menu-logo" alt="Eleons Logo">
+    </div>
+
+    <!-- BOTÕES FIXOS DO TOPO: adicione novos <a class="menu-link" href="..." id="..."></a> aqui se quiser que fiquem fixos -->
+    <nav class="menu-nav-fixed" style="display: flex; flex-direction: column; gap: 8px;">
+      <a class="menu-link" href="index.html" id="menuHome"></a>
+    </nav>
+
+    <div class="menu-divider"></div>
+  </div>
+
+  <div class="menu-scrollable-section">
+    <!-- BOTÕES ROLÁVEIS: para adicionar um novo botão, copie uma linha <a class="menu-link" href="..." id="..."></a> e use <div class="menu-divider"></div> para separar grupos -->
+    <nav class="menu-links">
+      <a class="menu-link" href="calculator.html" id="menuCalc"></a>
+
+      <div class="menu-divider"></div>
+
+      <a class="menu-link" href="maps.html" id="menuMaps"></a>
+      <a class="menu-link" href="trainer.html" id="menuTrainers"></a>
+
+      <div class="menu-divider"></div>
+
+      <a class="menu-link" href="update-log.html" id="menuUpdate"></a>
+    </nav>
+  </div>
+
+</aside>
