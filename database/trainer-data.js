@@ -8,7 +8,7 @@ const trainers = [
   description_en: "*Perfect! I'm in the middle of training with my Animon!*",
   drops_pt: "Fighter Crate, 500 Credits",
   drops_en: "Fighter Crate, 500 Credits",
-  animons: ["Kid Gocu", "Pickle Jr.", "Gocu", "Super Gocu"]
+  eleons: ["Kid Gocu", "Pickle Jr.", "Gocu", "Super Gocu"]
 },
 {
   trainer: "Captain Selene",
@@ -19,7 +19,7 @@ const trainers = [
   description_en: "*Cadets! Hold formation. ...Ah, you there. You're not one is my recruits.*",
   drops_pt: "Marine Crate, 600 Credits",
   drops_en: "Marine Crate, 600 Credits",
-  animons: ["Cadet", "Kid Hero", "Axe Man", "Taesheegi"]
+  eleons: ["Cadet", "Kid Hero", "Axe Man", "Taesheegi"]
 },
 {
   trainer: "Manager Vira",
@@ -30,7 +30,7 @@ const trainers = [
   description_en: "*Oh! You're... um... someone. Right? I think. I'm supposed to battle you? Let's do that!*",
   drops_pt: "Highstar Crate, ??? Credits",
   drops_en: "Highstar Crate, ??? Credits",
-  animons: ["Mutated Water Chimera", "Mutated Chimera", "Radish", "Ice Sculpture", "Super Bojin"]
+  eleons: ["Mutated Water Chimera", "Mutated Chimera", "Radish", "Ice Sculpture", "Super Bojin"]
 },
 {
   trainer: "Bandit King Lucas",
@@ -41,11 +41,11 @@ const trainers = [
   description_en: "*I'm the King of this Forest! Bandit King Lucas, to be exact!*",
   drops_pt: "Bandit Crate, 400 Credits",
   drops_en: "Bandit Crate, 400 Credits",
-  animons: ["Bandit", "Strong Bandit", "Bandit", "Battle Wolf", "Teen Wolfman"]
+  eleons: ["Bandit", "Strong Bandit", "Bandit", "Battle Wolf", "Teen Wolfman"]
 }
 ];
 
-const animonElements = {
+const eleonElements = {
   "Cadet": ["neutral"],
   "Navy Captain": ["water"],
   "Kid Hero": ["water"],
