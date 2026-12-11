@@ -3,7 +3,7 @@
    { page: "nova.html", id: "menuNova", pt: "Nova Página", en: "New Page" }
    O ícone será buscado automaticamente em: assets/icons/<nome_sem_html>_icon.png */
 const MENU_ITEMS = [
-  { page: "index.html",     id: "menuHome",     pt: "Início",      en: "Home" },
+  { page: "home.html",     id: "menuHome",     pt: "Início",      en: "Home" },
   { page: "calculator.html", id: "menuCalc",     pt: "Calculadora", en: "Calculator" },
   { page: "maps.html",       id: "menuMaps",     pt: "Mapas",       en: "Maps" },
   { page: "trainer.html",    id: "menuTrainers", pt: "Treinadores", en: "Trainers" },
